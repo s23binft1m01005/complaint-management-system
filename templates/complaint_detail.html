@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Complaint Details{% endblock %}
+{% block content %}
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3"><div><span class="eyebrow">COMPLAINT RECORD</span><h2>Complaint details</h2><p class="text-secondary mb-0">Review the latest information recorded for this complaint.</p></div><a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-dark">Back to Dashboard</a></div>
+<div class="content-card detail-card">
+  <div class="detail-top"><div><span class="text-secondary small">COMPLAINT ID</span><h4 class="code-text mt-1">{{ complaint.complaint_code }}</h4></div><span class="status status-{{ complaint.status|lower|replace(' ','-') }}">{{ complaint.status }}</span></div>
+  <h3 class="mt-4">{{ complaint.title }}</h3><p class="text-secondary">{{ complaint.description }}</p>
+  <div class="row g-3 mt-3">
+    <div class="col-md-4"><div class="detail-field"><small>Category</small><b>{{ complaint.category }}</b></div></div>
+    <div class="col-md-4"><div class="detail-field"><small>Priority</small><b><span class="priority priority-{{ complaint.priority|lower }}">{{ complaint.priority }}</span></b></div></div>
+    <div class="col-md-4"><div class="detail-field"><small>Submitted</small><b>{{ complaint.created_at }}</b></div></div>
+    <div class="col-md-4"><div class="detail-field"><small>Last updated</small><b>{{ complaint.updated_at }}</b></div></div>
+    <div class="col-md-4"><div class="detail-field"><small>Current status</small><b>{{ complaint.status }}</b></div></div>
+  </div>
+  <div class="timeline mt-4"><div class="timeline-step active"><span></span><div><b>Complaint submitted</b><small>Your complaint has been recorded.</small></div></div><div class="timeline-step {% if complaint.status in ['In Progress','Resolved'] %}active{% endif %}"><span></span><div><b>Under review / In progress</b><small>The Admin may update the complaint as it is reviewed.</small></div></div><div class="timeline-step {% if complaint.status == 'Resolved' %}active{% endif %}"><span></span><div><b>Resolved</b><small>The complaint has been marked as resolved.</small></div></div></div>
+</div>
+{% endblock %}

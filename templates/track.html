@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Track Complaint{% endblock %}
+{% block content %}
+<div class="narrow-content">
+  <div class="page-heading"><span class="eyebrow">COMPLAINT TRACKING</span><h2>Find your complaint</h2><p class="text-secondary">Enter the Complaint ID provided after submission.</p></div>
+  <div class="content-card p-4 p-md-5">
+    <div class="track-icon"><i class="bi bi-search"></i></div>
+    <form method="post"><label class="form-label">Complaint ID</label><div class="input-group input-group-lg"><input class="form-control text-uppercase" name="complaint_code" required placeholder="ACMS-2026-00001"><button class="btn btn-primary px-4">Track</button></div><div class="form-text mt-2">For privacy, you can track only complaints linked to your account.</div></form>
+  </div>
+</div>
+{% endblock %}

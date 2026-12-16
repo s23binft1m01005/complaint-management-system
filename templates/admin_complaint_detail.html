@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Manage Complaint{% endblock %}
+{% block content %}
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3"><div><span class="eyebrow">ADMIN REVIEW</span><h2>Manage complaint</h2><p class="text-secondary mb-0">{{ complaint.complaint_code }}</p></div><a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-dark">Back to Dashboard</a></div>
+<div class="row g-4">
+  <div class="col-lg-7"><div class="content-card detail-card">
+    <div class="detail-top"><div><span class="text-secondary small">SUBMITTED BY</span><h5 class="mt-1 mb-0">{{ complaint.full_name }}</h5><small class="text-secondary">{{ complaint.email }} · {{ complaint.phone }}</small></div><span class="status status-{{ complaint.status|lower|replace(' ','-') }}">{{ complaint.status }}</span></div>
+    <h3 class="mt-4">{{ complaint.title }}</h3><p class="text-secondary">{{ complaint.description }}</p>
+    <div class="row g-3 mt-2"><div class="col-sm-4"><div class="detail-field"><small>Category</small><b>{{ complaint.category }}</b></div></div><div class="col-sm-4"><div class="detail-field"><small>Priority</small><b>{{ complaint.priority }}</b></div></div><div class="col-sm-4"><div class="detail-field"><small>Submitted</small><b>{{ complaint.created_at }}</b></div></div></div>
+  </div></div>
+  <div class="col-lg-5"><div class="content-card p-4">
+    <h5 class="fw-bold">Update complaint</h5><p class="text-secondary small">Changes are saved immediately after submission.</p>
+    <form method="post">
+      <div class="mb-3"><label class="form-label">Complaint status</label><select class="form-select form-select-lg" name="status">{% for s in statuses %}<option value="{{ s }}" {% if complaint.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+      <div class="mb-4"><label class="form-label">Priority level</label><select class="form-select form-select-lg" name="priority">{% for p in priorities %}<option value="{{ p }}" {% if complaint.priority==p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></div>
+      <button class="btn btn-primary w-100">Save Changes <i class="bi bi-check2 ms-2"></i></button>
+    </form>
+    <hr class="my-4">
+    <h6 class="fw-bold text-danger">Delete complaint</h6><p class="small text-secondary">This permanently removes the complaint record.</p>
+    <form method="post" action="{{ url_for('delete_complaint', complaint_id=complaint.id) }}" data-confirm="Delete this complaint permanently? This action cannot be undone."><button class="btn btn-outline-danger w-100"><i class="bi bi-trash me-2"></i>Delete Complaint</button></form>
+  </div></div>
+</div>
+{% endblock %}

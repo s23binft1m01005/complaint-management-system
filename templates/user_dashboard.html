@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3">
+  <div><span class="eyebrow">USER WORKSPACE</span><h2>Good day, {{ current_user.full_name.split()[0] }}.</h2><p class="text-secondary mb-0">Here is an overview of your submitted complaints.</p></div>
+  <a href="{{ url_for('new_complaint') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>New Complaint</a>
+</div>
+<div class="row g-3 stat-grid">
+  <div class="col-6 col-lg-3"><div class="stat-card"><span>Total complaints</span><strong>{{ stats.total }}</strong><i class="bi bi-inbox"></i></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span>Pending</span><strong>{{ stats.pending }}</strong><i class="bi bi-hourglass-split"></i></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span>In progress</span><strong>{{ stats.progress }}</strong><i class="bi bi-arrow-repeat"></i></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span>Resolved</span><strong>{{ stats.resolved }}</strong><i class="bi bi-check-circle"></i></div></div>
+</div>
+<div class="content-card mt-4">
+  <div class="card-heading"><div><h5>My complaints</h5><p>Only complaints submitted through your account are shown.</p></div><a href="{{ url_for('track_complaint') }}" class="btn btn-outline-primary btn-sm">Track by ID</a></div>
+  {% if complaints %}
+  <div class="table-responsive"><table class="table align-middle acms-table">
+    <thead><tr><th>Complaint ID</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Submitted</th><th></th></tr></thead>
+    <tbody>{% for c in complaints %}
+      <tr><td><span class="code-text">{{ c.complaint_code }}</span></td><td class="fw-semibold">{{ c.title }}</td><td>{{ c.category }}</td>
+      <td><span class="priority priority-{{ c.priority|lower }}">{{ c.priority }}</span></td><td><span class="status status-{{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td>
+      <td class="text-secondary small">{{ c.created_at }}</td><td><a class="btn btn-sm btn-light" href="{{ url_for('complaint_detail', complaint_id=c.id) }}">View <i class="bi bi-arrow-up-right"></i></a></td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}
+  <div class="empty-state"><div class="empty-icon"><i class="bi bi-inbox"></i></div><h5>No complaints yet</h5><p>When you submit a complaint, it will appear here.</p><a href="{{ url_for('new_complaint') }}" class="btn btn-primary">Submit your first complaint</a></div>
+  {% endif %}
+</div>
+{% endblock %}

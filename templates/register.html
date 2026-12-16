@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-aside">
+    <span class="eyebrow text-white-50">JOIN THE PLATFORM</span>
+    <h2>Create your account.</h2>
+    <p>Register to submit complaints and follow their progress from one place.</p>
+    <div class="auth-step"><span>01</span><div><b>Register</b><small>Provide your basic details.</small></div></div>
+    <div class="auth-step"><span>02</span><div><b>Submit</b><small>Describe your concern clearly.</small></div></div>
+    <div class="auth-step"><span>03</span><div><b>Track</b><small>Follow status updates.</small></div></div>
+  </div>
+  <div class="auth-form-panel">
+    <h3 class="fw-bold">Create your account</h3><p class="text-secondary mb-4">All fields are required.</p>
+    <form method="post" class="needs-validation" novalidate>
+      <div class="mb-3"><label class="form-label">Full name</label><input class="form-control form-control-lg" name="full_name" value="{{ request.form.get('full_name','') }}" required minlength="2" placeholder="Your full name"></div>
+      <div class="mb-3"><label class="form-label">Email address</label><input type="email" class="form-control form-control-lg" name="email" value="{{ request.form.get('email','') }}" required placeholder="name@example.com"></div>
+      <div class="mb-3"><label class="form-label">Phone number</label><input type="tel" class="form-control form-control-lg" name="phone" value="{{ request.form.get('phone','') }}" required minlength="7" placeholder="+92 300 1234567"></div>
+      <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label">Password</label><input type="password" class="form-control form-control-lg" name="password" required minlength="8" placeholder="At least 8 characters"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Confirm password</label><input type="password" class="form-control form-control-lg" name="confirm_password" required minlength="8" placeholder="Repeat password"></div>
+      </div>
+      <button class="btn btn-primary btn-lg w-100 mt-2">Create Account <i class="bi bi-arrow-right ms-2"></i></button>
+    </form>
+    <p class="text-center text-secondary mt-4 mb-0">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

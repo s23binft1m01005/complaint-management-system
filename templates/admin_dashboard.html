@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3"><div><span class="eyebrow">ADMINISTRATION</span><h2>Complaint management</h2><p class="text-secondary mb-0">Review submitted complaints and manage their status and priority.</p></div><span class="admin-chip"><i class="bi bi-shield-check"></i> Administrator</span></div>
+<div class="row g-3 stat-grid">
+  <div class="col-6 col-lg-3"><div class="stat-card"><span>Total complaints</span><strong>{{ counts.total or 0 }}</strong><i class="bi bi-inbox"></i></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span>Pending</span><strong>{{ counts.pending or 0 }}</strong><i class="bi bi-hourglass-split"></i></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span>In progress</span><strong>{{ counts.progress or 0 }}</strong><i class="bi bi-arrow-repeat"></i></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><span>Registered users</span><strong>{{ users_count }}</strong><i class="bi bi-people"></i></div></div>
+</div>
+<div class="content-card mt-4">
+  <div class="card-heading"><div><h5>All complaints</h5><p>Complaints are listed with higher priority items first.</p></div><div class="search-box"><i class="bi bi-search"></i><input id="tableSearch" type="search" placeholder="Search complaints..."></div></div>
+  {% if complaints %}
+  <div class="table-responsive"><table class="table align-middle acms-table" id="complaintsTable">
+    <thead><tr><th>Complaint ID</th><th>Submitted by</th><th>Complaint</th><th>Category</th><th>Priority</th><th>Status</th><th>Submitted</th><th></th></tr></thead>
+    <tbody>{% for c in complaints %}
+      <tr><td><span class="code-text">{{ c.complaint_code }}</span></td><td><b>{{ c.full_name }}</b><small class="d-block text-secondary">{{ c.email }}</small></td><td class="fw-semibold">{{ c.title }}</td><td>{{ c.category }}</td>
+      <td><span class="priority priority-{{ c.priority|lower }}">{{ c.priority }}</span></td><td><span class="status status-{{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td><td class="small text-secondary">{{ c.created_at }}</td>
+      <td><a href="{{ url_for('admin_complaint_detail', complaint_id=c.id) }}" class="btn btn-sm btn-primary">Manage <i class="bi bi-arrow-right"></i></a></td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-icon"><i class="bi bi-inbox"></i></div><h5>No complaints submitted</h5><p>New complaints will appear here.</p></div>{% endif %}
+</div>
+{% endblock %}

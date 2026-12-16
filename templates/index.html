@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero-panel">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-7">
+      <span class="eyebrow"><i class="bi bi-shield-check me-2"></i>Simple · Organized · Transparent</span>
+      <h1 class="display-4 fw-bold mt-3">Assistant Complaint <span>Management System</span></h1>
+      <p class="lead text-secondary mt-3">A centralized platform to submit complaints, follow progress and manage resolutions with clarity.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4">Get Started <i class="bi bi-arrow-right ms-2"></i></a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-dark btn-lg px-4">Sign In</a>
+      </div>
+      <div class="hero-points mt-4">
+        <span><i class="bi bi-check-circle-fill"></i> Track complaint status</span>
+        <span><i class="bi bi-check-circle-fill"></i> Secure role-based access</span>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-visual">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-icon"><i class="bi bi-chat-square-text"></i></div>
+        <div class="floating-card card-one"><i class="bi bi-inbox-fill"></i><span>Submit a complaint</span></div>
+        <div class="floating-card card-two"><i class="bi bi-graph-up-arrow"></i><span>Follow progress</span></div>
+        <div class="floating-card card-three"><i class="bi bi-check2-circle"></i><span>Reach resolution</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="row g-4 mt-3 mb-5">
+  <div class="col-md-4"><div class="feature-card"><div class="feature-icon blue"><i class="bi bi-pencil-square"></i></div><h5>Submit Easily</h5><p>Provide complaint details, select a category and set an initial priority.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><div class="feature-icon teal"><i class="bi bi-search"></i></div><h5>Track Progress</h5><p>Use your dashboard or Complaint ID to check the latest status.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><div class="feature-icon orange"><i class="bi bi-kanban"></i></div><h5>Manage Efficiently</h5><p>Administrators can review complaints and update status and priority.</p></div></div>
+</section>
+{% endblock %}
