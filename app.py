@@ -388,6 +388,7 @@ def create_admin_command():
         print("That email address is already registered.")
 
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
